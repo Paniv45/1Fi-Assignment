@@ -1,0 +1,344 @@
+.product-page {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    color: #333;
+    padding: 2rem;
+    background-color: #f9f9f9;
+}
+
+.back-link {
+    display: inline-block;
+    margin-bottom: 1.5rem;
+    text-decoration: none;
+    color: #0071e3;
+    font-weight: 500;
+    font-size: 1rem;
+    transition: transform 0.2s;
+}
+
+.back-link:hover {
+    transform: translateX(-5px);
+    text-decoration: underline;
+}
+
+.container {
+    display: flex;
+    max-width: 1200px;
+    margin: 0 auto;
+    background: #fff;
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+.image-gallery {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-right: 2rem;
+}
+
+.main-image {
+    width: 100%;
+    max-width: 400px;
+    height: auto;
+    margin-bottom: 1rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.main-image img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+    object-fit: contain;
+}
+
+.thumbnails {
+    display: flex;
+    gap: 1rem;
+}
+
+.thumbnails img {
+    width: 60px;
+    height: 80px;
+    object-fit: cover;
+    cursor: pointer;
+    border: 2px solid transparent;
+    border-radius: 4px;
+}
+
+.thumbnails img.active {
+    border-color: #0071e3;
+}
+
+.product-details {
+    flex: 1;
+    padding-left: 2rem;
+}
+
+.product-title {
+    font-size: 2rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+/* Remove hardcoded storage info style if it conflicts */
+/* .storage-info { ... } removed */ 
+/* Or just ignore it if I removed it from JS */
+
+.pricing {
+    font-size: 1.5rem;
+    margin-bottom: 2rem;
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+}
+
+.current-price {
+    font-weight: 700;
+}
+
+.mrp {
+    text-decoration: line-through;
+    color: #888;
+    font-size: 1.2rem;
+}
+
+.variants-section {
+    margin-bottom: 2rem;
+}
+
+.color-options {
+    display: flex;
+    gap: 1rem;
+    margin-top: 0.5rem;
+}
+
+.color-circle {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    cursor: pointer;
+    border: 2px solid #eee;
+    transition: transform 0.2s;
+}
+
+.color-circle.selected {
+    border-color: #0071e3;
+    transform: scale(1.1);
+}
+
+.storage-options {
+    display: flex;
+    gap: 1rem;
+    margin-top: 0.5rem;
+}
+
+.storage-btn {
+    padding: 10px 20px;
+    border: 1px solid #ccc;
+    background: white;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: all 0.2s;
+}
+
+.storage-btn:hover {
+    border-color: #0071e3;
+}
+
+.storage-btn.selected {
+    border: 2px solid #0071e3;
+    color: #0071e3;
+    font-weight: 600;
+}
+
+.selected-color-name {
+    margin-top: 0.5rem;
+    font-weight: 500;
+}
+
+.emi-section h3 {
+    font-size: 1.1rem;
+    margin-bottom: 1rem;
+}
+
+.emi-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.emi-card {
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 1rem;
+    background: #fff;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: box-shadow 0.2s;
+}
+
+.emi-card:hover {
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    border-color: #bbb;
+}
+
+.emi-card.selected-plan {
+    border-color: #0071e3;
+    background-color: #f5faff;
+    box-shadow: 0 0 0 2px #0071e3 inset;
+}
+
+.emi-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.5rem;
+}
+
+.emi-amount {
+    font-weight: 700;
+    font-size: 1.1rem;
+}
+
+.month-text {
+    font-weight: 400;
+    font-size: 0.9rem;
+    color: #555;
+    margin-left: 5px;
+}
+
+.interest-rate {
+    font-size: 0.9rem;
+    color: #e67e22; /* Orange as in screenshot */
+    font-weight: 600;
+}
+
+.cashback-text {
+    font-size: 0.85rem;
+    color: #27ae60; /* Green */
+}
+
+.proceed-btn {
+    margin-top: 2rem;
+    width: 100%;
+    padding: 1rem;
+    background-color: #0071e3;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.proceed-btn:hover {
+    background-color: #005bb5;
+}
+
+.proceed-btn:disabled {
+    background-color: #cccccc;
+    cursor: not-allowed;
+}
+
+/* Modal */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0,0,0,0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background: white;
+    padding: 2rem;
+    border-radius: 12px;
+    text-align: center;
+    max-width: 400px;
+}
+
+.modal-content h2 {
+    color: #27ae60;
+    margin-bottom: 1rem;
+}
+
+.modal-content button {
+    margin-top: 1rem;
+    padding: 0.5rem 1rem;
+    background: #ddd;
+    border: none;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .container {
+        flex-direction: column;
+        padding: 1rem;
+    }
+
+    .image-gallery {
+        margin-right: 0;
+        margin-bottom: 2rem;
+        width: 100%;
+    }
+
+    .main-image {
+        max-width: 100%;
+        margin-bottom: 1rem;
+    }
+
+    .thumbnails {
+        width: 100%;
+        overflow-x: auto;
+        padding-bottom: 0.5rem;
+        justify-content: flex-start;
+    }
+
+    .product-details {
+        padding-left: 0;
+    }
+
+    .product-title {
+        font-size: 1.5rem;
+        text-align: center;
+    }
+
+    .pricing {
+        justify-content: center;
+    }
+
+    .variants-section {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .emi-card {
+        padding: 0.75rem;
+    }
+
+    .emi-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.25rem;
+    }
+
+    .proceed-btn {
+        position: sticky;
+        bottom: 1rem;
+        z-index: 100;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+}
