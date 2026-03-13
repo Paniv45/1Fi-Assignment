@@ -2,6 +2,17 @@
 
 This is a full-stack application for a Fintech Product Page, featuring product browsing, variant selection (Color/Storage), and dynamic EMI calculation backed by secure server-side validation.
 
+## 🌐 Live Demo
+
+* **Frontend:** [https://1-fi-assignment-iu4l.vercel.app/](https://1-fi-assignment-iu4l.vercel.app/)
+* **Backend API:** [https://1-fi-assignment-cyan.vercel.app/api/products](https://1-fi-assignment-cyan.vercel.app/api/products)
+
+## ✨ Key Features
+
+*   **Secure Checkout:** EMI calculation happens on the server to prevent client-side price tampering.
+*   **Slug-based Routing:** Clean SEO-friendly URLs for product pages.
+*   **Responsive UI:** Optimized for both Desktop and Mobile views.
+
 ## 🛠️ Tech Stack Used
 
 **Frontend:**
@@ -34,7 +45,23 @@ git clone <repository-url>
 cd <repository-folder>
 ```
 
-### 2. Backend Setup
+### 2. Environment Setup
+
+**Backend (.env)**
+Create a `.env` file in the `backend` folder with the following keys:
+```env
+MONGO_URI=your_mongodb_connection_string
+PORT=5000
+FRONTEND_URL=http://localhost:3000
+```
+
+**Frontend (.env)**
+Create a `.env` file in the `frontend` folder with the following key:
+```env
+REACT_APP_BACKEND_URL=http://localhost:5000
+```
+
+### 3. Backend Setup
 1.  Navigate to the backend folder:
     ```bash
     cd backend
@@ -43,22 +70,17 @@ cd <repository-folder>
     ```bash
     npm install
     ```
-3.  Create a `.env` file in the `backend` root and add your MongoDB URI:
-    ```env
-    MONGO_URI=mongodb://localhost:27017/fintech_assignment
-    PORT=5000
-    ```
-4.  Seed the database with initial product data:
+3.  Seed the database with initial product data:
     ```bash
     node seed.js
     ```
-5.  Start the server:
+4.  Start the server:
     ```bash
     node server.js
     ```
     *The backend will run on `http://localhost:5000`.*
 
-### 3. Frontend Setup
+### 4. Frontend Setup
 1.  Open a new terminal and navigate to the frontend folder:
     ```bash
     cd frontend
@@ -159,4 +181,48 @@ const ProductSchema = new mongoose.Schema({
   basePrice: { type: Number, required: true },
   variants: [VariantSchema]
 });
+```
+
+---
+
+## 📸 Example Responses
+
+### Get All Products
+`GET /api/products`
+```json
+[
+  {
+    "_id": "67bc024d27137b01d51aeb2c",
+    "name": "iPhone 17 Pro",
+    "slug": "iphone-17-pro",
+    "basePrice": 127400,
+    "variants": [
+      {
+        "color": "Natural Titanium",
+        "storage": "256GB",
+        "price": 127400,
+        "images": [
+          "https://res.cloudinary.com/de3xkovpq/image/upload/v1773337678/iphone17_Natural_Titanium_1_h3w0hf.jpg"
+        ],
+        "_id": "67bc024d27137b01d51aeb2d"
+      }
+    ]
+  }
+]
+```
+
+### Create Order Response
+`POST /api/orders`
+```json
+{
+  "success": true,
+  "data": {
+    "productName": "iPhone 17 Pro",
+    "variant": "Natural Titanium / 256GB",
+    "price": 127400,
+    "tenure": 12,
+    "verifiedEMI": 10617,
+    "message": "Order successfully verified and processed."
+  }
+}
 ```

@@ -35,7 +35,6 @@ const calculateEMI = (principal, tenure) => {
 
 // Routes
 
-// Get All Products with only 1 variant for listing
 app.get('/api/products', async (req, res) => {
     try {
         const products = await Product.find({}, {
@@ -71,8 +70,7 @@ app.post('/api/orders', async (req, res) => {
     try {
         const { productId, color, storage, tenure } = req.body;
 
-        // 1. Fetch Product from DB
-        // We do strictly find by ID to ensure we are looking at the real record
+        // 1. Fetch Product from DB to get official price and variant details
         const product = await Product.findById(productId);
         if (!product) {
             return res.status(404).json({ success: false, message: 'Product not found' });
@@ -88,7 +86,6 @@ app.post('/api/orders', async (req, res) => {
         const officialEMI = calculateEMI(variant.price, tenure);
 
         // 4. Respond with verified details
-        // In a real app, you would save the order to an 'Order' collection here
         res.json({
             success: true,
             data: {
@@ -96,7 +93,7 @@ app.post('/api/orders', async (req, res) => {
                 variant: `${color} / ${storage}`,
                 price: variant.price,
                 tenure: tenure,
-                verifiedEMI: officialEMI, // This is the source of truth
+                verifiedEMI: officialEMI,
                 message: "Order successfully verified and processed."
             }
         });
